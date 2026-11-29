@@ -111,6 +111,7 @@
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 const S = 1080;
+const CHAR_H = 330;
 
 const C = {ink:'#1C1814', cream:'#FFF8E7', sand:'#F2C14E', accent:'#E4572E', green:'#608468', paper:'#F6F0E4'};
 const BLACK = '"Arial Black", Arial, sans-serif';
@@ -200,7 +201,7 @@ function render(){
   ctx.fillRect(0, 0, S, S);
 
   if (layout === 'story'){
-    drawCharacter(330, 56, S - 10);
+    drawCharacter(CHAR_H, 56, S - 10);
     kickerText(kicker, 64, 58, c.ink, 34, 7);
 
     const size = (() => {
@@ -221,22 +222,22 @@ function render(){
   } else if (layout === 'card'){
     kickerText(kicker, 80, 96, c.ink, 40, 3);
     const f = fit(dialogue, S - 160, 600, 104, BLACK, '900', 50, 1.15);
-    drawCentered(f.lines, f.font, f.size, 540, c.ink, f.lh);
-    drawCharacter(150, 56, S - 40);
+    drawCentered(f.lines, f.font, f.size, 470, c.ink, f.lh);
+    drawCharacter(CHAR_H, 56, S - 10);
   } else if (layout === 'quote'){
     ctx.fillStyle = c.accent; ctx.fillRect(0, 0, 22, S);
     kickerText(kicker, 120, 110, c.accent, 40, 3);
     const f = fit(dialogue, S - 300, 600, 92, BOLD, '700', 40, 1.18);
     ctx.font = f.font; ctx.fillStyle = c.ink;
     ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    let y = (S - f.lines.length * f.size * f.lh) / 2 + 20;
+    let y = 340;
     for (const l of f.lines){ ctx.fillText(l, 120, y); y += f.size * f.lh; }
-    drawCharacter(130, 56, S - 30);
+    drawCharacter(CHAR_H, 56, S - 10);
   } else {
     kickerText(kicker, S / 2 - 100, 92, c.ink, 40, 3);
     const top = fit(word, S - 180, 240, 120, BLACK, '900', 60, 1.15);
     drawCentered(top.lines, top.font, top.size, 250, c.ink, top.lh);
-    drawCharacter(300, 0, 700, S / 2);
+    drawCharacter(CHAR_H, 0, 720, S / 2);
     const bot = fit(bottom, S - 220, 220, 104, BLACK, '900', 54, 1.15);
     const total = bot.lines.length * bot.size * bot.lh;
     drawCentered(bot.lines, bot.font, bot.size, 880 - total / 2, c.ink, bot.lh);
@@ -355,6 +356,9 @@ document.querySelectorAll('.tab').forEach(tab => {
   });
 });
 
+const qs = new URLSearchParams(location.search);
+if (qs.get('layout')) document.getElementById('layout').value = qs.get('layout');
+if (qs.get('color')) document.getElementById('color').value = qs.get('color');
 render();
 </script>
 </body>
