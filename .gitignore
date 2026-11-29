@@ -1,2 +1,3 @@
 *.png
 !kangaroo.png
+!img/*.png
