@@ -4,51 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мем-мастерская кенгурёнка</title>
-<meta name="description" content="Сделай мем с кенгурёнком за 10 секунд: выбери шаблон, впиши текст, скачай картинку. Канал «Приколы от кенгурёнка».">
+<meta name="description" content="Сделай мем с кенгурёнком за 10 секунд: выбери цвет, впиши текст, скачай картинку 1080×1080. Канал «Приколы от кенгурёнка».">
 <style>
-  :root{
-    --sand:#F2C14E; --ink:#1C1814; --cream:#FFF8E7; --green:#608468; --paper:#F6F0E4; --accent:#E4572E;
-  }
+  :root{--sand:#F2C14E;--ink:#1C1814;--cream:#FFF8E7;--green:#608468;--paper:#F6F0E4;--accent:#E4572E}
   *{box-sizing:border-box}
-  body{
-    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    background:var(--paper); color:var(--ink);
-  }
-  header{padding:22px 16px 10px; text-align:center}
-  h1{font-size:22px; margin:0 0 6px}
-  .sub{font-size:14px; opacity:.7; margin:0}
-  main{max-width:960px; margin:0 auto; padding:12px 16px 48px}
-  .tabs{display:flex; gap:8px; justify-content:center; margin:16px 0}
-  .tab{padding:9px 16px; border-radius:999px; border:1px solid #ddd6c4; background:#fff; cursor:pointer; font-size:14px}
-  .tab.active{background:var(--ink); color:#fff; border-color:var(--ink)}
-  .grid{display:grid; grid-template-columns:1fr; gap:18px}
-  @media(min-width:820px){ .grid{grid-template-columns:400px 1fr} }
-  .panel{background:#fff; border:1px solid #e8e0cf; border-radius:16px; padding:16px}
-  canvas{width:100%; height:auto; border-radius:12px; display:block; background:#eee}
-  label{display:block; font-size:13px; margin:12px 0 4px; opacity:.75}
-  input[type=text], textarea, select{
-    width:100%; padding:10px 12px; border:1px solid #ddd6c4; border-radius:10px; font-size:15px; font-family:inherit;
-    background:#fff; color:var(--ink);
-  }
-  textarea{resize:vertical; min-height:70px}
-  .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
-  button{padding:12px 16px; border-radius:12px; border:0; font-size:15px; font-weight:600; cursor:pointer}
-  .primary{background:var(--ink); color:#fff}
-  .secondary{background:#efe9da; color:var(--ink)}
-  .hint{font-size:12px; opacity:.6; margin-top:10px; line-height:1.4}
-  .gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
-  .card{border:1px solid #e8e0cf; border-radius:12px; overflow:hidden; background:#fff; cursor:pointer}
-  .card img{width:100%; display:block}
-  .card span{display:block; padding:6px 8px; font-size:12px; opacity:.7}
-  footer{text-align:center; padding:20px; font-size:13px; opacity:.6}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+  header{padding:22px 16px 10px;text-align:center}
+  h1{font-size:22px;margin:0 0 6px}
+  .sub{font-size:14px;opacity:.7;margin:0}
+  main{max-width:980px;margin:0 auto;padding:12px 16px 48px}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:16px 0}
+  .tab{padding:9px 16px;border-radius:999px;border:1px solid #ddd6c4;background:#fff;cursor:pointer;font-size:14px}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:840px){.grid{grid-template-columns:380px 1fr}}
+  .panel{background:#fff;border:1px solid #e8e0cf;border-radius:16px;padding:16px}
+  canvas{width:100%;height:auto;border-radius:12px;display:block;background:#eee}
+  label{display:block;font-size:13px;margin:12px 0 4px;opacity:.75}
+  input[type=text],textarea,select{width:100%;padding:10px 12px;border:1px solid #ddd6c4;border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+  textarea{resize:vertical;min-height:74px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  button{padding:12px 16px;border-radius:12px;border:0;font-size:15px;font-weight:600;cursor:pointer}
+  .primary{background:var(--ink);color:#fff}
+  .secondary{background:#efe9da;color:var(--ink)}
+  .hint{font-size:12px;opacity:.6;margin-top:10px;line-height:1.4}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .card{border:1px solid #e8e0cf;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer}
+  .card img{width:100%;display:block}
+  .card span{display:block;padding:6px 8px;font-size:12px;opacity:.7}
+  footer{text-align:center;padding:20px;font-size:13px;opacity:.6}
   a{color:inherit}
-  .tg{display:inline-block; margin-top:8px; text-decoration:none; font-weight:600; color:var(--accent)}
+  .tg{display:inline-block;margin-top:8px;text-decoration:none;font-weight:600;color:var(--accent)}
 </style>
 </head>
 <body>
 <header>
   <h1>Мем-мастерская кенгурёнка</h1>
-  <p class="sub">Выбери шаблон, впиши текст, скачай картинку 1080×1080</p>
+  <p class="sub">Выбери цвет, впиши текст, скачай картинку 1080×1080</p>
 </header>
 
 <main>
@@ -60,31 +52,40 @@
   <section id="tab-make">
     <div class="grid">
       <div class="panel">
-        <label for="tpl">Шаблон</label>
-        <select id="tpl">
-          <option value="card_sand">Песочный</option>
-          <option value="card_dark">Тёмный</option>
-          <option value="card_green">Зелёный</option>
-          <option value="quote">Кремовый с полосой</option>
-          <option value="card_cream">Кремовый с линией сверху</option>
-          <option value="split">С кенгурёнком</option>
+        <label for="color">Цвет</label>
+        <select id="color">
+          <option value="sand">Песочный</option>
+          <option value="dark">Тёмный</option>
+          <option value="green">Зелёный</option>
+          <option value="cream">Кремовый</option>
         </select>
 
-        <label for="label">Подпись сверху</label>
-        <input type="text" id="label" value="МЕМ ДНЯ" maxlength="24">
+        <label for="layout">Композиция</label>
+        <select id="layout">
+          <option value="story">История: кикер, слово, диалог, персонаж</option>
+          <option value="card">Карточка: текст по центру</option>
+          <option value="quote">Цитата: текст слева</option>
+          <option value="split">С кенгурёнком по центру</option>
+        </select>
 
-        <label for="text">Главный текст</label>
-        <textarea id="text" maxlength="120">Понедельник пришёл.
-Как и обещал.</textarea>
+        <label for="kicker">Кикер (мелкая строка сверху)</label>
+        <input type="text" id="kicker" value="СОМЕЛЬЕ · ДЕГУСТАЦИЯ" maxlength="40">
 
-        <label for="bottom">Текст снизу (для шаблона с кенгурёнком)</label>
+        <label for="word">Главное слово</label>
+        <input type="text" id="word" value="ЗАРПЛАТА" maxlength="18">
+
+        <label for="dialogue">Текст или диалог</label>
+        <textarea id="dialogue" maxlength="160">— Финал?
+— Следующий вопрос, пожалуйста.</textarea>
+
+        <label for="bottom">Нижняя строка (для композиции с кенгурёнком)</label>
         <input type="text" id="bottom" value="Держимся." maxlength="60">
 
         <div class="row">
           <button class="primary" id="download">Скачать картинку</button>
           <button class="secondary" id="random">Случайный мем</button>
         </div>
-        <p class="hint">Картинка сохраняется в PNG 1080×1080, подходит для Telegram, ВК и сторис.</p>
+        <p class="hint">PNG 1080×1080, подходит для Telegram, ВК и сторис.</p>
       </div>
 
       <div class="panel">
@@ -98,42 +99,47 @@
 
   <section id="tab-base" hidden>
     <div class="panel">
-      <p class="hint" style="margin-top:0">Готовые мемы: нажмите, чтобы открыть в мастерской и поменять текст.</p>
+      <p class="hint" style="margin-top:0">Готовые мемы: нажмите, чтобы открыть в мастерской.</p>
       <div class="gallery" id="gallery"></div>
     </div>
   </section>
 </main>
 
-<footer>
-  Канал <a href="https://t.me/uhahoch" target="_blank" rel="noopener">@uhahoch</a> — «Приколы от кенгурёнка»
-</footer>
+<footer>Канал <a href="https://t.me/uhahoch" target="_blank" rel="noopener">@uhahoch</a> — «Приколы от кенгурёнка»</footer>
 
 <script>
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 const S = 1080;
 
-const C = {
-  ink:   '#1C1814',
-  cream: '#FFF8E7',
-  sand:  '#F2C14E',
-  accent:'#E4572E',
-  green: '#608468',
-  paper: '#F6F0E4'
-};
-
+const C = {ink:'#1C1814', cream:'#FFF8E7', sand:'#F2C14E', accent:'#E4572E', green:'#608468', paper:'#F6F0E4'};
 const BLACK = '"Arial Black", Arial, sans-serif';
-const BOLD  = 'Arial, sans-serif';
-const SEMI  = '"Segoe UI", Arial, sans-serif';
+const BOLD = 'Arial, sans-serif';
+const SEMI = '"Segoe UI", Arial, sans-serif';
 
-const THEMES = {
-  card_sand:  {bg:C.sand,  ink:C.ink,   accent:C.ink,    bar:'top',  centered:true},
-  card_dark:  {bg:C.ink,   ink:C.cream, accent:C.sand,   bar:'top',  centered:true},
-  card_green: {bg:C.green, ink:C.cream, accent:C.sand,   bar:'top',  centered:true},
-  card_cream: {bg:C.paper, ink:C.ink,   accent:C.accent, bar:'top',  centered:true},
-  quote:      {bg:C.paper, ink:C.ink,   accent:C.accent, bar:'left', centered:false},
-  split:      {bg:C.sand,  ink:C.ink,   accent:C.ink,    bar:'none', centered:true}
+const COLORS = {
+  sand:  {bg:C.sand,  ink:C.ink,   accent:C.ink},
+  dark:  {bg:C.ink,   ink:C.cream, accent:C.sand},
+  green: {bg:C.green, ink:C.cream, accent:C.sand},
+  cream: {bg:C.paper, ink:C.ink,   accent:C.accent}
 };
+
+const character = new Image();
+let charReady = false;
+character.onload = () => { charReady = true; render(); };
+character.src = 'kangaroo.png';
+
+function kickerText(text, x, y, color, size, tracking){
+  ctx.font = `700 ${size}px ${SEMI}`;
+  ctx.fillStyle = color;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  let cx = x;
+  for (const ch of text){
+    ctx.fillText(ch, cx, y);
+    cx += ctx.measureText(ch).width + tracking;
+  }
+}
 
 function wrapText(text, maxWidth, font){
   ctx.font = font;
@@ -152,8 +158,8 @@ function wrapText(text, maxWidth, font){
   return out;
 }
 
-function fit(text, maxWidth, maxHeight, start, family, weight, min, spacing){
-  const lh = spacing || 1.15;
+function fit(text, maxWidth, maxHeight, start, family, weight, min, lh){
+  lh = lh || 1.15;
   let size = start;
   while (size > min){
     const font = `${weight} ${size}px ${family}`;
@@ -165,110 +171,81 @@ function fit(text, maxWidth, maxHeight, start, family, weight, min, spacing){
   return {font, lines: wrapText(text, maxWidth, font), size: min, lh};
 }
 
-function drawKangaroo(cx, cy, size, color, inner){
-  ctx.fillStyle = color;
-  for (const sign of [-1, 1]){
-    const baseIn  = cx + sign * size * 0.14;
-    const baseOut = cx + sign * size * 0.34;
-    const tipIn   = cx + sign * size * 0.30;
-    const tipOut  = cx + sign * size * 0.44;
-    ctx.beginPath();
-    ctx.moveTo(baseIn,  cy - size * 0.30);
-    ctx.lineTo(tipIn,   cy - size * 1.02);
-    ctx.lineTo(tipOut,  cy - size * 0.98);
-    ctx.lineTo(baseOut, cy - size * 0.28);
-    ctx.closePath();
-    ctx.fill();
-  }
-  const headR = size * 0.46;
-  ctx.beginPath();
-  ctx.ellipse(cx, cy - headR * 0.05, headR, headR * 0.80, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.ellipse(cx, cy + size * 0.36, size * 0.26, size * 0.22, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = inner;
-  const eyeD = Math.max(4, size * 0.10);
-  for (const sign of [-1, 1]){
-    ctx.beginPath();
-    ctx.arc(cx + sign * size * 0.19, cy - size * 0.18, eyeD / 2, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.beginPath();
-  ctx.ellipse(cx, cy + size * 0.385, size * 0.10, size * 0.045, 0, 0, Math.PI * 2);
-  ctx.fill();
+function drawCentered(lines, font, size, cy, color, lh){
+  ctx.font = font; ctx.fillStyle = color;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  const total = lines.length * size * lh;
+  let y = cy - total / 2;
+  for (const l of lines){ ctx.fillText(l, S / 2, y); y += size * lh; }
 }
 
-function footer(ink){
-  drawKangaroo(96, S - 96, 84, ink, '#FFFFFF');
-  ctx.font = `700 40px ${SEMI}`;
-  ctx.fillStyle = ink;
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('@uhahoch', S - 80, S - 90);
+function drawCharacter(height, x, bottomY, centerX){
+  if (!charReady) return;
+  const w = character.width * height / character.height;
+  const dx = centerX !== undefined ? centerX - w / 2 : x;
+  ctx.drawImage(character, dx, bottomY - height, w, height);
 }
 
 function render(){
-  const tpl = document.getElementById('tpl').value;
-  const th = THEMES[tpl];
-  const label = document.getElementById('label').value.toUpperCase();
-  const text = document.getElementById('text').value;
+  const colorKey = document.getElementById('color').value;
+  const layout = document.getElementById('layout').value;
+  const c = COLORS[colorKey];
+  const kicker = document.getElementById('kicker').value.toUpperCase();
+  const word = document.getElementById('word').value;
+  const dialogue = document.getElementById('dialogue').value;
   const bottom = document.getElementById('bottom').value;
 
   ctx.clearRect(0, 0, S, S);
-  ctx.fillStyle = th.bg;
+  ctx.fillStyle = c.bg;
   ctx.fillRect(0, 0, S, S);
 
-  if (th.bar === 'top'){ ctx.fillStyle = th.accent; ctx.fillRect(0, 0, S, 16); }
-  if (th.bar === 'left'){ ctx.fillStyle = th.accent; ctx.fillRect(0, 0, 22, S); }
+  if (layout === 'story'){
+    drawCharacter(330, 56, S - 10);
+    kickerText(kicker, 64, 58, c.ink, 34, 7);
 
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'top';
-  ctx.fillStyle = th.accent;
+    const size = (() => {
+      let s = 270;
+      while (s > 80){
+        ctx.font = `900 ${s}px ${BLACK}`;
+        if (ctx.measureText(word).width <= 1000) break;
+        s -= 4;
+      }
+      return s;
+    })();
+    ctx.font = `900 ${size}px ${BLACK}`;
+    ctx.fillStyle = c.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(word, S / 2, 150);
 
-  if (tpl === 'split'){
-    ctx.font = `700 44px ${SEMI}`;
-    ctx.textAlign = 'center';
-    ctx.fillText(label, S / 2, 92);
-
-    const top = fit(text, S - 180, 260, 120, BLACK, '900', 60, 1.15);
-    ctx.font = top.font; ctx.fillStyle = th.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    let y = 168;
-    for (const line of top.lines){ ctx.fillText(line, S / 2, y); y += top.size * top.lh; }
-
-    drawKangaroo(S / 2, 540, 200, th.ink, th.bg);
-
-    const bot = fit(bottom, S - 220, 220, 104, BLACK, '900', 54, 1.15);
-    const blockH = bot.lines.length * bot.size * bot.lh;
-    ctx.font = bot.font; ctx.fillStyle = th.ink; ctx.textAlign = 'center';
-    let by = 880 - blockH;
-    for (const line of bot.lines){ ctx.fillText(line, S / 2, by); by += bot.size * bot.lh; }
-  } else if (tpl === 'quote'){
-    ctx.font = `700 44px ${SEMI}`;
-    ctx.fillText(label, 110, 110);
-
-    const q = fit(text, S - 300, 620, 92, BOLD, '700', 44, 1.18);
-    const blockH = q.lines.length * q.size * q.lh;
-    ctx.font = q.font; ctx.fillStyle = th.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    let qy = (S - blockH) / 2 + 20;
-    for (const line of q.lines){ ctx.fillText(line, 120, qy); qy += q.size * q.lh; }
+    const d = fit(dialogue, 880, 300, 54, BOLD, '700', 32, 1.22);
+    drawCentered(d.lines, d.font, d.size, 560, c.ink, d.lh);
+  } else if (layout === 'card'){
+    kickerText(kicker, 80, 96, c.ink, 40, 3);
+    const f = fit(dialogue, S - 160, 600, 104, BLACK, '900', 50, 1.15);
+    drawCentered(f.lines, f.font, f.size, 540, c.ink, f.lh);
+    drawCharacter(150, 56, S - 40);
+  } else if (layout === 'quote'){
+    ctx.fillStyle = c.accent; ctx.fillRect(0, 0, 22, S);
+    kickerText(kicker, 120, 110, c.accent, 40, 3);
+    const f = fit(dialogue, S - 300, 600, 92, BOLD, '700', 40, 1.18);
+    ctx.font = f.font; ctx.fillStyle = c.ink;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    let y = (S - f.lines.length * f.size * f.lh) / 2 + 20;
+    for (const l of f.lines){ ctx.fillText(l, 120, y); y += f.size * f.lh; }
+    drawCharacter(130, 56, S - 30);
   } else {
-    ctx.font = `700 46px ${SEMI}`;
-    ctx.fillText(label, 80, 96);
-
-    const c = fit(text, S - 160, 620, 106, BLACK, '900', 56, 1.15);
-    const blockH = c.lines.length * c.size * c.lh;
-    ctx.font = c.font; ctx.fillStyle = th.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    let cy = (S - blockH) / 2 + 20;
-    for (const line of c.lines){ ctx.fillText(line, S / 2, cy); cy += c.size * c.lh; }
+    kickerText(kicker, S / 2 - 100, 92, c.ink, 40, 3);
+    const top = fit(word, S - 180, 240, 120, BLACK, '900', 60, 1.15);
+    drawCentered(top.lines, top.font, top.size, 250, c.ink, top.lh);
+    drawCharacter(300, 0, 700, S / 2);
+    const bot = fit(bottom, S - 220, 220, 104, BLACK, '900', 54, 1.15);
+    const total = bot.lines.length * bot.size * bot.lh;
+    drawCentered(bot.lines, bot.font, bot.size, 880 - total / 2, c.ink, bot.lh);
   }
 
-  footer(th.ink);
-  updateShare();
-}
+  ctx.font = `700 42px ${SEMI}`;
+  ctx.fillStyle = c.ink; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText('@uhahoch', S - 80, S - 58);
 
-function updateShare(){
   const text = encodeURIComponent('Мем от кенгурёнка. Сделай свой: ');
   document.getElementById('share').href =
     `https://t.me/share/url?url=${encodeURIComponent(location.href)}&text=${text}`;
@@ -282,34 +259,33 @@ document.getElementById('download').addEventListener('click', () => {
 });
 
 const PRESETS = [
-  {tpl:'card_dark', label:'Дедлайн',   text:'Дедлайн был вчера.\nКенгурёнок узнал\nоб этом сегодня.'},
-  {tpl:'quote',     label:'Совещание', text:'Полтора часа совещания,\nчтобы решить,\nкто напишет письмо.'},
-  {tpl:'split',     label:'Мем дня',   text:'СРЕДА', bottom:'Уже не начало.\nЕщё не конец.'},
-  {tpl:'card_sand', label:'Планёрка',  text:'Созвон на 15 минут.\nИдёт третий час.'},
-  {tpl:'card_green',label:'Суббота',   text:'Проснулся в 6 утра.\nБез будильника.'},
-  {tpl:'quote',     label:'Пятница',   text:'Тело в офисе.\nДуша уже\nна шашлыках.'},
-  {tpl:'split',     label:'Пятница',   text:'ПЯТНИЦА', bottom:'Тело в офисе.\nДуша на даче.'},
-  {tpl:'card_dark', label:'Отчёт',     text:'Цифры сходятся.\nС реальностью нет.'},
-  {tpl:'card_sand', label:'Перешли',   text:'«Я на пять минут».\nЧетвёртый час.'},
-  {tpl:'card_cream',label:'Планы',     text:'Планы на выходные:\nничего.\nУже сорвано.'},
-  {tpl:'quote',     label:'Суббота',   text:'Планировал отдохнуть.\nОтдохнул от отдыха.'},
-  {tpl:'split',     label:'Воскресенье', text:'ВОСКРЕСЕНЬЕ', bottom:'Отчёт пишет сам себя.'}
+  {color:'sand',  layout:'story', kicker:'СОМЕЛЬЕ · ДЕГУСТАЦИЯ', word:'ЗАРПЛАТА', dialogue:'— Финал?\n— Следующий вопрос, пожалуйста.'},
+  {color:'dark',  layout:'story', kicker:'ПОНЕДЕЛЬНИК · УТРО', word:'СОЗВОН', dialogue:'— Готовы?\n— Уже нет.'},
+  {color:'green', layout:'story', kicker:'ОТДЕЛ · ПЯТНИЦА', word:'ДЕДЛАЙН', dialogue:'— Успеем?\n— Работаем.'},
+  {color:'cream', layout:'story', kicker:'ПЛАНЁРКА · 9:00', word:'ОТЧЁТ', dialogue:'— Кто сделал?\n— Все вместе.'},
+  {color:'sand',  layout:'card',  kicker:'МЕМ ДНЯ', word:'', dialogue:'Созвон на 15 минут.\nИдёт третий час.'},
+  {color:'dark',  layout:'card',  kicker:'ДЕДЛАЙН', word:'', dialogue:'Дедлайн был вчера.\nКенгурёнок узнал\nоб этом сегодня.'},
+  {color:'cream', layout:'quote', kicker:'СОВЕЩАНИЕ', word:'', dialogue:'Полтора часа совещания,\nчтобы решить,\nкто напишет письмо.'},
+  {color:'green', layout:'quote', kicker:'ПЯТНИЦА', word:'', dialogue:'Тело в офисе.\nДуша уже\nна шашлыках.'},
+  {color:'sand',  layout:'split', kicker:'МЕМ ДНЯ', word:'СРЕДА', dialogue:'', bottom:'Уже не начало.\nЕщё не конец.'},
+  {color:'dark',  layout:'split', kicker:'ЧЕТВЕРГ', word:'ЧЕТВЕРГ', dialogue:'', bottom:'Пятница близко.\nТерпим.'}
 ];
 
-document.getElementById('random').addEventListener('click', () => {
-  const p = PRESETS[Math.floor(Math.random() * PRESETS.length)];
-  applyPreset(p);
-});
-
 function applyPreset(p){
-  document.getElementById('tpl').value = p.tpl;
-  document.getElementById('label').value = p.label;
-  document.getElementById('text').value = p.text;
+  document.getElementById('color').value = p.color;
+  document.getElementById('layout').value = p.layout;
+  document.getElementById('kicker').value = p.kicker;
+  document.getElementById('word').value = p.word || '';
+  document.getElementById('dialogue').value = p.dialogue || '';
   document.getElementById('bottom').value = p.bottom || '';
   render();
 }
 
-['tpl','label','text','bottom'].forEach(id => {
+document.getElementById('random').addEventListener('click', () => {
+  applyPreset(PRESETS[Math.floor(Math.random() * PRESETS.length)]);
+});
+
+['color','layout','kicker','word','dialogue','bottom'].forEach(id => {
   document.getElementById(id).addEventListener('input', render);
   document.getElementById(id).addEventListener('change', render);
 });
@@ -319,10 +295,10 @@ PRESETS.forEach((p) => {
   const div = document.createElement('div');
   div.className = 'card';
   const thumb = document.createElement('img');
-  thumb.alt = p.label + ' — ' + p.text.replace(/\n/g, ' ');
+  thumb.alt = p.word || p.dialogue || 'мем';
   div.appendChild(thumb);
   const cap = document.createElement('span');
-  cap.textContent = p.label;
+  cap.textContent = p.word || p.kicker;
   div.appendChild(cap);
   div.addEventListener('click', () => {
     applyPreset(p);
@@ -336,28 +312,35 @@ function makeThumb(p){
   const c = document.createElement('canvas');
   c.width = 300; c.height = 300;
   const cc = c.getContext('2d');
-  const th = THEMES[p.tpl];
+  const th = COLORS[p.color];
   cc.fillStyle = th.bg; cc.fillRect(0, 0, 300, 300);
-  if (th.bar === 'top'){ cc.fillStyle = th.accent; cc.fillRect(0, 0, 300, 5); }
-  if (th.bar === 'left'){ cc.fillStyle = th.accent; cc.fillRect(0, 0, 6, 300); }
-  cc.fillStyle = th.accent;
-  cc.font = '700 13px "Segoe UI", Arial, sans-serif';
-  cc.textAlign = th.centered ? 'center' : 'left';
-  cc.textBaseline = 'top';
-  cc.fillText(p.label.toUpperCase(), th.centered ? 150 : 30, 26);
-
-  const lines = p.text.split('\n');
-  const size = Math.min(30, Math.floor(200 / Math.max(lines.length, 1) / 1.14));
-  cc.font = `900 ${size}px "Arial Black", Arial, sans-serif`;
   cc.fillStyle = th.ink;
-  let y = 150 - (lines.length - 1) * size * 1.14 / 2;
-  for (const l of lines){ cc.fillText(l, 150, y); y += size * 1.14; }
-
-  if (p.bottom){
-    const bl = p.bottom.split('\n');
-    cc.font = `900 ${Math.floor(size * 0.8)}px "Arial Black", Arial, sans-serif`;
-    let by = 252 - (bl.length - 1) * size * 0.9 / 2;
-    for (const l of bl){ cc.fillText(l, 150, by); by += size * 0.9; }
+  cc.textAlign = 'center'; cc.textBaseline = 'top';
+  if (p.layout === 'story'){
+    cc.font = '700 11px "Segoe UI", Arial, sans-serif';
+    cc.textAlign = 'left';
+    cc.fillText(p.kicker, 18, 16);
+    cc.textAlign = 'center';
+    cc.font = '900 40px "Arial Black", Arial, sans-serif';
+    cc.fillText(p.word, 150, 44);
+    cc.font = '700 15px Arial, sans-serif';
+    const lines = (p.dialogue || '').split('\n');
+    let y = 150;
+    for (const l of lines){ cc.fillText(l, 150, y); y += 20; }
+    if (charReady){
+      const h = 90, w = character.width * h / character.height;
+      cc.drawImage(character, 14, 300 - h - 6, w, h);
+    }
+  } else {
+    cc.font = '700 12px "Segoe UI", Arial, sans-serif';
+    cc.textAlign = 'left';
+    cc.fillText(p.kicker, 18, 16);
+    cc.textAlign = 'center';
+    const body = (p.dialogue || p.word || '').split('\n');
+    const size = Math.min(26, Math.floor(200 / Math.max(body.length, 1) / 1.15));
+    cc.font = `900 ${size}px "Arial Black", Arial, sans-serif`;
+    let y = 150 - (body.length - 1) * size * 1.15 / 2;
+    for (const l of body){ cc.fillText(l, 150, y); y += size * 1.15; }
   }
   return c.toDataURL('image/png');
 }
@@ -372,9 +355,6 @@ document.querySelectorAll('.tab').forEach(tab => {
   });
 });
 
-document.getElementById('tpl').value = 'card_sand';
-document.getElementById('label').value = 'Планёрка';
-document.getElementById('text').value = 'Созвон на 15 минут.\nИдёт третий час.';
 render();
 </script>
 </body>
