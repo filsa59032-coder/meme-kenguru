@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мем-мастерская кенгурёнка</title>
+<meta name="description" content="Сделай мем с кенгурёнком за 10 секунд: выбери шаблон, впиши текст, скачай картинку. Канал «Приколы от кенгурёнка».">
+<style>
+  :root{
+    --sand:#F2C14E; --ink:#1C1B19; --cream:#F4EFE3; --green:#4E7A5E; --paper:#FBF7EE; --accent:#D9532B;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--paper); color:var(--ink);
+  }
+  header{padding:22px 16px 10px; text-align:center}
+  h1{font-size:22px; margin:0 0 6px}
+  .sub{font-size:14px; opacity:.7; margin:0}
+  main{max-width:960px; margin:0 auto; padding:12px 16px 48px}
+  .tabs{display:flex; gap:8px; justify-content:center; margin:16px 0}
+  .tab{padding:9px 16px; border-radius:999px; border:1px solid #ddd6c4; background:#fff; cursor:pointer; font-size:14px}
+  .tab.active{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .grid{display:grid; grid-template-columns:1fr; gap:18px}
+  @media(min-width:820px){ .grid{grid-template-columns:420px 1fr} }
+  .panel{background:#fff; border:1px solid #e8e0cf; border-radius:16px; padding:16px}
+  canvas{width:100%; height:auto; border-radius:12px; display:block; background:#eee}
+  label{display:block; font-size:13px; margin:12px 0 4px; opacity:.75}
+  input[type=text], textarea, select{
+    width:100%; padding:10px 12px; border:1px solid #ddd6c4; border-radius:10px; font-size:15px; font-family:inherit;
+    background:#fff; color:var(--ink);
+  }
+  textarea{resize:vertical; min-height:64px}
+  .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  button{
+    padding:12px 16px; border-radius:12px; border:0; font-size:15px; font-weight:600; cursor:pointer;
+  }
+  .primary{background:var(--ink); color:#fff}
+  .secondary{background:#efe9da; color:var(--ink)}
+  .hint{font-size:12px; opacity:.6; margin-top:10px; line-height:1.4}
+  .gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+  .card{border:1px solid #e8e0cf; border-radius:12px; overflow:hidden; background:#fff; cursor:pointer}
+  .card img{width:100%; display:block}
+  .card span{display:block; padding:6px 8px; font-size:12px; opacity:.7}
+  footer{text-align:center; padding:20px; font-size:13px; opacity:.6}
+  a{color:inherit}
+  .tg{display:inline-block; margin-top:8px; text-decoration:none; font-weight:600; color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Мем-мастерская кенгурёнка</h1>
+  <p class="sub">Выбери шаблон, впиши текст, скачай картинку 1080×1080</p>
+</header>
+
+<main>
+  <div class="tabs">
+    <div class="tab active" data-tab="make">Мастерская</div>
+    <div class="tab" data-tab="base">Готовые мемы</div>
+  </div>
+
+  <section id="tab-make">
+    <div class="grid">
+      <div class="panel">
+        <label for="tpl">Шаблон</label>
+        <select id="tpl">
+          <option value="sand">Песочный</option>
+          <option value="dark">Тёмный</option>
+          <option value="green">Зелёный</option>
+          <option value="cream">Кремовый с полосой</option>
+          <option value="split">С кенгурёнком</option>
+        </select>
+
+        <label for="label">Подпись сверху</label>
+        <input type="text" id="label" value="МЕМ ДНЯ" maxlength="24">
+
+        <label for="text">Главный текст</label>
+        <textarea id="text" maxlength="120">Понедельник пришёл.
+Как и обещал.</textarea>
+
+        <label for="bottom">Текст снизу (для шаблона с кенгурёнком)</label>
+        <input type="text" id="bottom" value="Держимся." maxlength="60">
+
+        <div class="row">
+          <button class="primary" id="download">Скачать картинку</button>
+          <button class="secondary" id="random">Случайный мем</button>
+        </div>
+        <p class="hint">Картинка сохраняется в PNG 1080×1080, подходит для Telegram, ВК и сторис.</p>
+      </div>
+
+      <div class="panel">
+        <canvas id="canvas" width="1080" height="1080"></canvas>
+        <div class="row">
+          <a class="tg" id="share" target="_blank" rel="noopener">Поделиться в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-base" hidden>
+    <div class="panel">
+      <p class="hint" style="margin-top:0">Готовые мемы: нажмите, чтобы открыть в мастерской и поменять текст.</p>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Канал <a href="https://t.me/uhahoch" target="_blank" rel="noopener">@uhahoch</a> — «Приколы от кенгурёнка»
+</footer>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const S = 1080;
+
+const THEMES = {
+  sand:  {bg:'#F2C14E', ink:'#1C1B19', accent:'#1C1B19', bar:'top'},
+  dark:  {bg:'#1C1B19', ink:'#F4EFE3', accent:'#F2C14E', bar:'top'},
+  green: {bg:'#4E7A5E', ink:'#F4EFE3', accent:'#F2C14E', bar:'top'},
+  cream: {bg:'#FBF7EE', ink:'#1C1B19', accent:'#D9532B', bar:'left'},
+  split: {bg:'#F2C14E', ink:'#1C1B19', accent:'#1C1B19', bar:'none'}
+};
+
+function wrap(text, maxWidth, font){
+  ctx.font = font;
+  const out = [];
+  for (const para of String(text).split('\n')){
+    const words = para.split(/\s+/).filter(Boolean);
+    if (!words.length){ out.push(''); continue; }
+    let line = words[0];
+    for (let i=1;i<words.length;i++){
+      const test = line + ' ' + words[i];
+      if (ctx.measureText(test).width <= maxWidth) line = test;
+      else { out.push(line); line = words[i]; }
+    }
+    out.push(line);
+  }
+  return out;
+}
+
+function fitFont(text, maxWidth, maxHeight, start, weight='900', min=40){
+  let size = start;
+  const family = '"Segoe UI Black","Arial Black",Arial,sans-serif';
+  while (size > min){
+    const font = `${weight} ${size}px ${family}`;
+    const lines = wrap(text, maxWidth, font);
+    if (lines.length * size * 1.12 <= maxHeight) return {font, lines, size};
+    size -= 4;
+  }
+  const font = `${weight} ${min}px ${family}`;
+  return {font, lines: wrap(text, maxWidth, font), size: min};
+}
+
+function drawText(lines, font, size, x, y, align, color, lineHeight=1.12){
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  const total = lines.length * size * lineHeight;
+  let cy = y - total/2 + size*lineHeight/2;
+  for (const line of lines){
+    ctx.fillText(line, x, cy);
+    cy += size * lineHeight;
+  }
+}
+
+function kangaroo(cx, cy, size, ink, inner){
+  ctx.save();
+  ctx.translate(cx, cy);
+  const k = size / 100;
+  ctx.fillStyle = ink;
+  // уши
+  ctx.save(); ctx.rotate(-0.22); ctx.fillRect(-16*k, -58*k, 13*k, 46*k); ctx.restore();
+  ctx.save(); ctx.rotate(0.22);  ctx.fillRect(3*k,  -58*k, 13*k, 46*k); ctx.restore();
+  // голова
+  ctx.beginPath(); ctx.ellipse(0, -6*k, 26*k, 22*k, 0, 0, Math.PI*2); ctx.fill();
+  // морда
+  ctx.beginPath(); ctx.ellipse(0, 16*k, 12*k, 10*k, 0, 0, Math.PI*2); ctx.fill();
+  // глаза
+  ctx.fillStyle = inner;
+  ctx.beginPath(); ctx.arc(-10*k, -10*k, 3.2*k, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(10*k, -10*k, 3.2*k, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 18*k, 4.4*k, 2.6*k, 0, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function footer(ink){
+  kangaroo(96, S-96, 96, ink, '#FFFFFF');
+  ctx.font = '700 34px "Segoe UI",Arial,sans-serif';
+  ctx.fillStyle = ink; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText('@uhahoch', S-64, S-64);
+}
+
+function render(){
+  const tpl = document.getElementById('tpl').value;
+  const theme = THEMES[tpl];
+  const label = document.getElementById('label').value.toUpperCase();
+  const text = document.getElementById('text').value;
+  const bottom = document.getElementById('bottom').value;
+
+  ctx.clearRect(0,0,S,S);
+  ctx.fillStyle = theme.bg; ctx.fillRect(0,0,S,S);
+
+  if (theme.bar === 'top'){ ctx.fillStyle = theme.accent; ctx.fillRect(0,0,S,16); }
+  if (theme.bar === 'left'){ ctx.fillStyle = theme.accent; ctx.fillRect(0,0,22,S); }
+
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = '700 46px "Segoe UI",Arial,sans-serif';
+  ctx.fillStyle = theme.accent;
+  const labelX = theme.bar === 'left' ? 110 : 80;
+  ctx.fillText(label, labelX, theme.bar === 'left' ? 150 : 130);
+
+  if (tpl === 'split'){
+    const top = fitFont(text, S-180, 260, 120);
+    drawText(top.lines, top.font, top.size, S/2, 240, 'center', theme.ink);
+    kangaroo(S/2, 560, 210, theme.ink, theme.bg);
+    const bot = fitFont(bottom, S-220, 220, 104);
+    drawText(bot.lines, bot.font, bot.size, S/2, 880, 'center', theme.ink);
+  } else if (tpl === 'cream'){
+    const f = fitFont(text, S-300, 640, 92, '700');
+    const total = f.lines.length * f.size * 1.16;
+    let y = 560 - total/2 + f.size*1.16/2;
+    ctx.font = f.font; ctx.fillStyle = theme.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    for (const line of f.lines){ ctx.fillText(line, 120, y); y += f.size*1.16; }
+  } else {
+    const f = fitFont(text, S-160, 620, 104);
+    drawText(f.lines, f.font, f.size, S/2, 545, 'center', theme.ink);
+  }
+
+  footer(theme.ink);
+  updateShare();
+}
+
+function updateShare(){
+  const text = encodeURIComponent('Мем от кенгурёнка. Сделай свой: ');
+  const url = encodeURIComponent(location.href);
+  document.getElementById('share').href = `https://t.me/share/url?url=${url}&text=${text}`;
+}
+
+document.getElementById('download').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.download = 'meme-uhahoch.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+
+const PRESETS = [
+  {tpl:'dark',  label:'Понедельник', text:'Он пришёл.\nКак и обещал.'},
+  {tpl:'sand',  label:'Перешли',     text:'«Я на пять минут».\nЧетвёртый час.'},
+  {tpl:'cream', label:'Совещание',   text:'Полтора часа совещания,\nчтобы решить,\nкто напишет письмо.'},
+  {tpl:'green', label:'Вторник',     text:'Уже не понедельник.\nЕщё не пятница.'},
+  {tpl:'split', label:'Дедлайн',     text:'ДЕДЛАЙН', bottom:'Был вчера.\nКенгурёнок узнал\nсегодня.'},
+  {tpl:'dark',  label:'Отчёт',       text:'Цифры сходятся.\nС реальностью нет.'},
+  {tpl:'sand',  label:'Отправь',     text:'Отправь тому,\nкто ставит созвон\nна 9:00.'},
+  {tpl:'cream', label:'Пятница',     text:'Тело в офисе.\nДуша уже\nна шашлыках.'},
+  {tpl:'green', label:'Планы',       text:'Планы на выходные:\nничего.\nУже сорвано.'},
+  {tpl:'split', label:'Четверг',     text:'ЧЕТВЕРГ', bottom:'Пятница близко.\nТерпим.'},
+  {tpl:'dark',  label:'Утро',        text:'Кофе кончился.\nДень тоже можно\nзаканчивать.'},
+  {tpl:'sand',  label:'Суббота',     text:'Проснулся в 6 утра.\nБез будильника.'}
+];
+
+document.getElementById('random').addEventListener('click', () => {
+  const p = PRESETS[Math.floor(Math.random()*PRESETS.length)];
+  document.getElementById('tpl').value = p.tpl;
+  document.getElementById('label').value = p.label;
+  document.getElementById('text').value = p.text;
+  document.getElementById('bottom').value = p.bottom || '';
+  render();
+});
+
+['tpl','label','text','bottom'].forEach(id => {
+  document.getElementById(id).addEventListener('input', render);
+  document.getElementById(id).addEventListener('change', render);
+});
+
+// Галерея
+const gallery = document.getElementById('gallery');
+PRESETS.forEach((p) => {
+  const div = document.createElement('div');
+  div.className = 'card';
+  const thumb = document.createElement('img');
+  thumb.alt = p.label + ' — ' + p.text.replace(/\n/g,' ');
+  div.appendChild(thumb);
+  const cap = document.createElement('span');
+  cap.textContent = p.label;
+  div.appendChild(cap);
+  div.addEventListener('click', () => {
+    document.getElementById('tpl').value = p.tpl;
+    document.getElementById('label').value = p.label;
+    document.getElementById('text').value = p.text;
+    document.getElementById('bottom').value = p.bottom || '';
+    document.querySelector('.tab[data-tab="make"]').click();
+    render();
+  });
+  gallery.appendChild(div);
+
+  // миниатюра рисуется в отдельном канвасе
+  const c = document.createElement('canvas');
+  c.width = 300; c.height = 300;
+  div.dataset.tpl = p.tpl;
+  thumb.src = makeThumb(c, p);
+});
+
+function makeThumb(c, p){
+  const cc = c.getContext('2d');
+  const th = THEMES[p.tpl];
+  cc.fillStyle = th.bg; cc.fillRect(0,0,300,300);
+  if (th.bar === 'top'){ cc.fillStyle = th.accent; cc.fillRect(0,0,300,5); }
+  if (th.bar === 'left'){ cc.fillStyle = th.accent; cc.fillRect(0,0,6,300); }
+  cc.fillStyle = th.accent; cc.font = '700 13px "Segoe UI",Arial,sans-serif'; cc.textAlign='left';
+  cc.fillText(p.label.toUpperCase(), th.bar==='left'?30:22, 40);
+  cc.fillStyle = th.ink; cc.textAlign='center';
+  const lines = p.text.split('\n');
+  const size = Math.min(30, Math.floor(230 / Math.max(lines.length,1) / 1.15));
+  cc.font = `900 ${size}px "Segoe UI Black",Arial,sans-serif`;
+  let y = 150 - (lines.length-1)*size*1.15/2;
+  for (const l of lines){ cc.fillText(l, 150, y); y += size*1.15; }
+  if (p.bottom){
+    const bl = p.bottom.split('\n');
+    cc.fillStyle = th.ink; cc.font = `900 ${Math.floor(size*0.8)}px "Segoe UI Black",Arial,sans-serif`;
+    let by = 250 - (bl.length-1)*size*0.9/2;
+    for (const l of bl){ cc.fillText(l, 150, by); by += size*0.9; }
+  }
+  return c.toDataURL('image/png');
+}
+
+// Табы
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const isMake = tab.dataset.tab === 'make';
+    document.getElementById('tab-make').hidden = !isMake;
+    document.getElementById('tab-base').hidden = isMake;
+  });
+});
+
+render();
+</script>
+</body>
+</html>
